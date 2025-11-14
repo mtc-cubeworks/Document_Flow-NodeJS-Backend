@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { ArrowLeft, Plus, Trash2 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { createRequisitionSlip } from '../../services/requisitionService';
-import { supabase } from '../../lib/supabase';
+import { getDepartments } from '../../services/departmentService';
 import { Department } from '../../types';
 
 interface CreateRequisitionProps {
@@ -36,9 +36,11 @@ export default function CreateRequisition({ onBack, onSuccess }: CreateRequisiti
   }, [profile]);
 
   const loadDepartments = async () => {
-    const { data, error } = await supabase.from('departments').select('*');
-    if (!error && data) {
+    try {
+      const data = await getDepartments();
       setDepartments(data);
+    } catch (error) {
+      console.error('Error loading departments:', error);
     }
   };
 

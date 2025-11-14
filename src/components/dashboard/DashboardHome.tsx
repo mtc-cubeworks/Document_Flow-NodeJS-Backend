@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FileText, DollarSign, CreditCard, TrendingUp } from 'lucide-react';
-import { supabase } from '../../lib/supabase';
+import { getDashboardStats } from '../../services/statsService';
 import { useAuth } from '../../contexts/AuthContext';
 
 export default function DashboardHome() {
@@ -18,29 +18,8 @@ export default function DashboardHome() {
 
   const loadStats = async () => {
     try {
-      const { count: reqCount } = await supabase
-        .from('requisition_slips')
-        .select('*', { count: 'exact', head: true });
-
-      const { count: payCount } = await supabase
-        .from('requisitions_for_payment')
-        .select('*', { count: 'exact', head: true });
-
-      const { count: checkCount } = await supabase
-        .from('checks')
-        .select('*', { count: 'exact', head: true });
-
-      const { count: pendingCount } = await supabase
-        .from('requisition_slips')
-        .select('*', { count: 'exact', head: true })
-        .in('status', ['SUBMITTED', 'PENDING_APPROVAL']);
-
-      setStats({
-        requisitions: reqCount || 0,
-        payments: payCount || 0,
-        checks: checkCount || 0,
-        pending: pendingCount || 0,
-      });
+      const data = await getDashboardStats();
+      setStats(data);
     } catch (error) {
       console.error('Error loading stats:', error);
     }

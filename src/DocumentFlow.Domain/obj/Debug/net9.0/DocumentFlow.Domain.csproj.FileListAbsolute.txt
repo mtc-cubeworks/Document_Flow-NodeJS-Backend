@@ -1,0 +1,12 @@
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Domain/bin/Debug/net9.0/DocumentFlow.Domain.deps.json
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Domain/bin/Debug/net9.0/DocumentFlow.Domain.dll
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Domain/bin/Debug/net9.0/DocumentFlow.Domain.pdb
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Domain/obj/Debug/net9.0/DocumentFlow.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Domain/obj/Debug/net9.0/DocumentFlow.Domain.AssemblyInfoInputs.cache
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Domain/obj/Debug/net9.0/DocumentFlow.Domain.AssemblyInfo.cs
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Domain/obj/Debug/net9.0/DocumentFlow.Domain.csproj.CoreCompileInputs.cache
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Domain/obj/Debug/net9.0/DocumentFlow.Domain.sourcelink.json
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Domain/obj/Debug/net9.0/DocumentFlow.Domain.dll
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Domain/obj/Debug/net9.0/refint/DocumentFlow.Domain.dll
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Domain/obj/Debug/net9.0/DocumentFlow.Domain.pdb
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Domain/obj/Debug/net9.0/ref/DocumentFlow.Domain.dll

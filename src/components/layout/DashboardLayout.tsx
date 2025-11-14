@@ -34,7 +34,7 @@ export default function DashboardLayout({
     { name: 'Check Vouchers', icon: CheckSquare, view: 'vouchers' },
     { name: 'Checks', icon: CreditCard, view: 'checks' },
     { name: 'Other Requests', icon: FileText, view: 'other-requests' },
-    { name: 'Users & Departments', icon: Users, view: 'admin' },
+    { name: 'System Settings', icon: Settings, view: 'admin' },
   ];
 
   const handleSignOut = async () => {

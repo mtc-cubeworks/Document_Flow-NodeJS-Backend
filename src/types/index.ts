@@ -31,7 +31,8 @@ export type UserRole =
   | 'ACCOUNTING_HEAD'
   | 'DEPARTMENT_HEAD'
   | 'ADMIN'
-  | 'SYSTEM_ADMIN';
+  | 'SYSTEM_ADMIN'
+  | 0 | 1 | 2 | 3 | 4 | 5 | 6; // Backend enum values
 
 export type PaymentCategory =
   | 'SUPPLIER_PAYMENT'
@@ -40,6 +41,14 @@ export type PaymentCategory =
   | 'PETTY_CASH'
   | 'REIMBURSEMENT'
   | 'OTHER';
+
+export type DepartmentType =
+  | 'WS'
+  | 'ENGINEERING'
+  | 'OPERATIONS'
+  | 'HR_ADMIN_FINANCE'
+  | 'MATERIALS'
+  | 'SALES';
 
 export type DocumentType =
   | 'PURCHASE_ORDER'
@@ -74,6 +83,7 @@ export interface Department {
   id: string;
   department_code: string;
   department_name: string;
+  department_type: DepartmentType;
   head_of_department_id: string | null;
   cost_center: string;
   budget_limit: number;
@@ -83,16 +93,17 @@ export interface Department {
 
 export interface User {
   id: string;
-  employee_id: string;
-  first_name: string;
-  last_name: string;
+  employeeId: string;
+  firstName: string;
+  lastName: string;
   email: string;
-  department_id: string | null;
+  departmentId: string | null;
   position: string;
-  role: UserRole;
-  is_active: boolean;
-  created_at: string;
-  updated_at: string;
+  role: UserRole | number; // Can be string or number from backend enum
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+  departmentName?: string;
   department?: Department;
 }
 
@@ -164,20 +175,43 @@ export interface RequisitionSlip {
 export interface RequisitionForPayment {
   id: string;
   rfp_number: string;
+  series_code: string; // S, U, or G
   request_date: string;
+  date_needed: string;
   requester_id: string;
   department_id: string;
+  requesting_department: DepartmentType;
   payee_name: string;
   payee_details: string;
   amount: number;
   purpose: string;
+  particulars: string; // Purpose of payment from form
   category: PaymentCategory;
   status: PaymentStatus;
   check_number: string | null;
   current_approval_level: number;
+  
+  // Requisition tracking
+  requisitioned_by_id: string | null;
+  requisitioned_date: string | null;
+  
+  // Business Manager approval
+  business_manager_approved_id: string | null;
+  business_manager_approved_date: string | null;
+  
+  // Processing dates
+  accounting_date_clerk_issued: string | null;
+  treasury_date_released: string | null;
+  
+  // Version tracking
+  revision_number: number;
+  revision_effectivity_date: string | null;
+  
   created_at: string;
   updated_at: string;
   requester?: User;
+  requisitioned_by?: User;
+  business_manager_approved?: User;
   department?: Department;
   documents?: Document[];
   approval_history?: ApprovalRecord[];

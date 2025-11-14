@@ -1,10 +1,9 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { User as SupabaseUser } from '@supabase/supabase-js';
-import { supabase } from '../lib/supabase';
+import api from '../lib/api';
 import { User } from '../types';
 
 interface AuthContextType {
-  user: SupabaseUser | null;
+  user: User | null;
   profile: User | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<void>;
@@ -15,80 +14,69 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<SupabaseUser | null>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
-      if (session?.user) {
-        loadProfile(session.user.id);
-      } else {
-        setLoading(false);
-      }
-    });
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      (() => {
-        setUser(session?.user ?? null);
-        if (session?.user) {
-          loadProfile(session.user.id);
-        } else {
-          setProfile(null);
-          setLoading(false);
-        }
-      })();
-    });
-
-    return () => subscription.unsubscribe();
+    // Check if token exists and load user profile
+    const token = localStorage.getItem('token');
+    console.log('AuthContext init - token exists:', !!token);
+    if (token) {
+      loadProfile();
+    } else {
+      setLoading(false);
+    }
   }, []);
 
-  const loadProfile = async (userId: string) => {
+  const loadProfile = async () => {
     try {
-      const { data, error } = await supabase
-        .from('users')
-        .select('*, department:departments!users_department_id_fkey(*)')
-        .eq('id', userId)
-        .maybeSingle();
-
-      if (error) throw error;
-      setProfile(data);
+      const response = await api.get('/auth/me');
+      const userData = response.data;
+      setUser(userData);
+      setProfile(userData);
     } catch (error) {
       console.error('Error loading profile:', error);
+      // Clear invalid token
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
     } finally {
       setLoading(false);
     }
   };
 
   const signIn = async (email: string, password: string) => {
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) throw error;
+    const response = await api.post('/auth/login', { email, password });
+    const { token, user: userData } = response.data;
+    
+    localStorage.setItem('token', token);
+    localStorage.setItem('user', JSON.stringify(userData));
+    
+    setUser(userData);
+    setProfile(userData);
   };
 
   const signUp = async (email: string, password: string, userData: Partial<User>) => {
-    const { data: authData, error: authError } = await supabase.auth.signUp({
+    const response = await api.post('/auth/register', {
       email,
       password,
+      firstName: userData.first_name || '',
+      lastName: userData.last_name || '',
+      employeeId: userData.employee_id || '',
+      departmentId: userData.department_id,
+      role: userData.role || 'REQUESTER',
     });
-
-    if (authError) throw authError;
-    if (!authData.user) throw new Error('User creation failed');
-
-    const { error: profileError } = await supabase.from('users').insert([
-      {
-        id: authData.user.id,
-        email,
-        ...userData,
-      },
-    ]);
-
-    if (profileError) throw profileError;
+    
+    const newUser = response.data;
+    setUser(newUser);
+    setProfile(newUser);
   };
 
   const signOut = async () => {
-    const { error } = await supabase.auth.signOut();
-    if (error) throw error;
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    setUser(null);
+    setProfile(null);
   };
 
   return (

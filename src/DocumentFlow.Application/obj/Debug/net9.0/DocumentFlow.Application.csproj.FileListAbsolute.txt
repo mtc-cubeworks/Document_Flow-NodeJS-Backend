@@ -1,0 +1,16 @@
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Application/bin/Debug/net9.0/DocumentFlow.Application.deps.json
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Application/bin/Debug/net9.0/DocumentFlow.Application.dll
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Application/bin/Debug/net9.0/DocumentFlow.Application.pdb
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Application/bin/Debug/net9.0/DocumentFlow.Domain.dll
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Application/bin/Debug/net9.0/DocumentFlow.Domain.pdb
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Application/obj/Debug/net9.0/DocumentFlow.Application.csproj.AssemblyReference.cache
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Application/obj/Debug/net9.0/DocumentFlow.Application.GeneratedMSBuildEditorConfig.editorconfig
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Application/obj/Debug/net9.0/DocumentFlow.Application.AssemblyInfoInputs.cache
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Application/obj/Debug/net9.0/DocumentFlow.Application.AssemblyInfo.cs
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Application/obj/Debug/net9.0/DocumentFlow.Application.csproj.CoreCompileInputs.cache
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Application/obj/Debug/net9.0/DocumentFlow.Application.sourcelink.json
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Application/obj/Debug/net9.0/Document.2460D7D0.Up2Date
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Application/obj/Debug/net9.0/DocumentFlow.Application.dll
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Application/obj/Debug/net9.0/refint/DocumentFlow.Application.dll
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Application/obj/Debug/net9.0/DocumentFlow.Application.pdb
+/Users/marlonceniza/Documents/VS Code Projects/Document_Flow/src/DocumentFlow.Application/obj/Debug/net9.0/ref/DocumentFlow.Application.dll

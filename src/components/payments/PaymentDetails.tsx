@@ -10,8 +10,8 @@ import {
   issueCheck,
 } from '../../services/paymentService';
 import { getApprovalHistory } from '../../services/requisitionService';
+import { getBankAccounts, BankAccount } from '../../services/bankAccountService';
 import { useAuth } from '../../contexts/AuthContext';
-import { supabase } from '../../lib/supabase';
 
 interface PaymentDetailsProps {
   paymentId: string;
@@ -25,7 +25,7 @@ export default function PaymentDetails({ paymentId, onBack }: PaymentDetailsProp
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
   const [comments, setComments] = useState('');
-  const [bankAccounts, setBankAccounts] = useState<any[]>([]);
+  const [bankAccounts, setBankAccounts] = useState<BankAccount[]>([]);
   const [selectedBankId, setSelectedBankId] = useState('');
 
   useEffect(() => {
@@ -55,8 +55,12 @@ export default function PaymentDetails({ paymentId, onBack }: PaymentDetailsProp
   };
 
   const loadBankAccounts = async () => {
-    const { data } = await supabase.from('bank_accounts').select('*').eq('is_active', true);
-    if (data) setBankAccounts(data);
+    try {
+      const data = await getBankAccounts();
+      setBankAccounts(data);
+    } catch (error) {
+      console.error('Error loading bank accounts:', error);
+    }
   };
 
   const handleSubmit = async () => {

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { createRequisitionForPayment } from '../../services/paymentService';
-import { supabase } from '../../lib/supabase';
+import { getDepartments } from '../../services/departmentService';
 import { Department, PaymentCategory } from '../../types';
 
 interface CreatePaymentProps {
@@ -15,10 +15,14 @@ export default function CreatePayment({ onBack, onSuccess }: CreatePaymentProps)
   const [loading, setLoading] = useState(false);
   const [departments, setDepartments] = useState<Department[]>([]);
   const [formData, setFormData] = useState({
+    series_code: 'S',
+    date_needed: new Date().toISOString().split('T')[0],
+    requesting_department: 'OPERATIONS',
     payee_name: '',
     payee_details: '',
     amount: 0,
     purpose: '',
+    particulars: '',
     category: 'OTHER' as PaymentCategory,
     department_id: '',
   });
@@ -31,9 +35,11 @@ export default function CreatePayment({ onBack, onSuccess }: CreatePaymentProps)
   }, [profile]);
 
   const loadDepartments = async () => {
-    const { data, error } = await supabase.from('departments').select('*');
-    if (!error && data) {
+    try {
+      const data = await getDepartments();
       setDepartments(data);
+    } catch (error) {
+      console.error('Error loading departments:', error);
     }
   };
 
@@ -87,11 +93,11 @@ export default function CreatePayment({ onBack, onSuccess }: CreatePaymentProps)
                 onChange={(e) =>
                   setFormData({ ...formData, department_id: e.target.value })
                 }
-                className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-transparent"
+                className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-transparent bg-white text-slate-900"
               >
-                <option value="">Select Department</option>
+                <option value="" className="text-slate-500">Select Department</option>
                 {departments.map((dept) => (
-                  <option key={dept.id} value={dept.id}>
+                  <option key={dept.id} value={dept.id} className="text-slate-900">
                     {dept.department_name}
                   </option>
                 ))}
@@ -108,13 +114,63 @@ export default function CreatePayment({ onBack, onSuccess }: CreatePaymentProps)
                 onChange={(e) =>
                   setFormData({ ...formData, category: e.target.value as PaymentCategory })
                 }
-                className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-transparent"
+                className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-transparent bg-white text-slate-900"
               >
                 {categories.map((cat) => (
-                  <option key={cat} value={cat}>
+                  <option key={cat} value={cat} className="text-slate-900">
                     {cat.replace('_', ' ')}
                   </option>
                 ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2">
+                Series Code <span className="text-red-500">*</span>
+              </label>
+              <select
+                required
+                value={formData.series_code}
+                onChange={(e) => setFormData({ ...formData, series_code: e.target.value })}
+                className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-transparent bg-white text-slate-900"
+              >
+                <option value="S" className="text-slate-900">S - Standard</option>
+                <option value="U" className="text-slate-900">U - Urgent</option>
+                <option value="G" className="text-slate-900">G - General</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2">
+                Date Needed <span className="text-red-500">*</span>
+              </label>
+              <input
+                type="date"
+                required
+                value={formData.date_needed}
+                onChange={(e) => setFormData({ ...formData, date_needed: e.target.value })}
+                className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-transparent"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2">
+                Requesting Department <span className="text-red-500">*</span>
+              </label>
+              <select
+                required
+                value={formData.requesting_department}
+                onChange={(e) => setFormData({ ...formData, requesting_department: e.target.value })}
+                className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-transparent bg-white text-slate-900"
+              >
+                <option value="WS" className="text-slate-900">Workshop/Warehouse Supplies</option>
+                <option value="ENGINEERING" className="text-slate-900">Engineering</option>
+                <option value="OPERATIONS" className="text-slate-900">Operations</option>
+                <option value="HR_ADMIN_FINANCE" className="text-slate-900">HR/Admin/Finance</option>
+                <option value="MATERIALS" className="text-slate-900">Materials</option>
+                <option value="SALES" className="text-slate-900">Sales</option>
               </select>
             </div>
           </div>
@@ -168,15 +224,28 @@ export default function CreatePayment({ onBack, onSuccess }: CreatePaymentProps)
 
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-2">
-              Purpose <span className="text-red-500">*</span>
+              Particulars (Purpose of Payment) <span className="text-red-500">*</span>
             </label>
             <textarea
               required
+              value={formData.particulars}
+              onChange={(e) => setFormData({ ...formData, particulars: e.target.value })}
+              rows={3}
+              className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-transparent"
+              placeholder="Specify the purpose of this payment (as it will appear on the form)"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-2">
+              Additional Notes
+            </label>
+            <textarea
               value={formData.purpose}
               onChange={(e) => setFormData({ ...formData, purpose: e.target.value })}
-              rows={4}
+              rows={3}
               className="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-transparent"
-              placeholder="Describe the purpose of this payment request"
+              placeholder="Any additional notes or information"
             />
           </div>
 
