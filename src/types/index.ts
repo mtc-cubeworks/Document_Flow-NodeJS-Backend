@@ -1,0 +1,253 @@
+export type RequisitionStatus =
+  | 'DRAFT'
+  | 'SUBMITTED'
+  | 'PENDING_APPROVAL'
+  | 'APPROVED'
+  | 'REJECTED'
+  | 'CANCELLED'
+  | 'COMPLETED';
+
+export type PaymentStatus =
+  | 'DRAFT'
+  | 'SUBMITTED'
+  | 'PENDING_APPROVAL'
+  | 'APPROVED'
+  | 'REJECTED'
+  | 'CV_GENERATED'
+  | 'CHECK_ISSUED'
+  | 'DISBURSED'
+  | 'CANCELLED';
+
+export type CVStatus = 'GENERATED' | 'VERIFIED' | 'APPROVED' | 'CANCELLED';
+
+export type CheckStatus = 'ISSUED' | 'DISBURSED' | 'CLEARED' | 'CANCELLED' | 'VOIDED';
+
+export type ApprovalAction = 'SUBMITTED' | 'APPROVED' | 'REJECTED' | 'RETURNED' | 'CANCELLED';
+
+export type UserRole =
+  | 'REQUESTER'
+  | 'APPROVER'
+  | 'FINANCE_STAFF'
+  | 'ACCOUNTING_HEAD'
+  | 'DEPARTMENT_HEAD'
+  | 'ADMIN'
+  | 'SYSTEM_ADMIN';
+
+export type PaymentCategory =
+  | 'SUPPLIER_PAYMENT'
+  | 'UTILITY_PAYMENT'
+  | 'SALARY_ALLOWANCE'
+  | 'PETTY_CASH'
+  | 'REIMBURSEMENT'
+  | 'OTHER';
+
+export type DocumentType =
+  | 'PURCHASE_ORDER'
+  | 'INVOICE'
+  | 'RECEIPT'
+  | 'QUOTATION'
+  | 'CONTRACT'
+  | 'SUPPORTING_DOCUMENT'
+  | 'OTHER';
+
+export type RequestType =
+  | 'PURCHASE_REQUEST'
+  | 'SERVICE_REQUEST'
+  | 'FACILITY_REQUEST'
+  | 'IT_REQUEST'
+  | 'HR_REQUEST'
+  | 'OTHER';
+
+export type RequestStatus =
+  | 'DRAFT'
+  | 'SUBMITTED'
+  | 'PENDING_APPROVAL'
+  | 'APPROVED'
+  | 'REJECTED'
+  | 'IN_PROGRESS'
+  | 'COMPLETED'
+  | 'CANCELLED';
+
+export type EntityType = 'REQUISITION_SLIP' | 'REQUISITION_FOR_PAYMENT' | 'OTHER_REQUEST';
+
+export interface Department {
+  id: string;
+  department_code: string;
+  department_name: string;
+  head_of_department_id: string | null;
+  cost_center: string;
+  budget_limit: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface User {
+  id: string;
+  employee_id: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  department_id: string | null;
+  position: string;
+  role: UserRole;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+  department?: Department;
+}
+
+export interface Approver {
+  id: string;
+  user_id: string;
+  level: number;
+  approval_limit: number;
+  can_approve_requisitions: boolean;
+  can_approve_payments: boolean;
+  delegate_to_id: string | null;
+  created_at: string;
+  updated_at: string;
+  user?: User;
+}
+
+export interface BankAccount {
+  id: string;
+  account_number: string;
+  account_name: string;
+  bank_name: string;
+  branch: string;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Document {
+  id: string;
+  file_name: string;
+  file_type: string;
+  file_size: number;
+  uploaded_by_id: string;
+  uploaded_at: string;
+  document_type: DocumentType;
+  url: string;
+  created_at: string;
+  uploaded_by?: User;
+}
+
+export interface RequestItem {
+  id: string;
+  requisition_slip_id: string;
+  description: string;
+  quantity: number;
+  unit: string;
+  estimated_cost: number;
+  specification: string;
+  created_at: string;
+}
+
+export interface RequisitionSlip {
+  id: string;
+  requisition_number: string;
+  request_date: string;
+  requester_id: string;
+  department_id: string;
+  purpose: string;
+  status: RequisitionStatus;
+  current_approval_level: number;
+  created_at: string;
+  updated_at: string;
+  requester?: User;
+  department?: Department;
+  items?: RequestItem[];
+  approval_history?: ApprovalRecord[];
+}
+
+export interface RequisitionForPayment {
+  id: string;
+  rfp_number: string;
+  request_date: string;
+  requester_id: string;
+  department_id: string;
+  payee_name: string;
+  payee_details: string;
+  amount: number;
+  purpose: string;
+  category: PaymentCategory;
+  status: PaymentStatus;
+  check_number: string | null;
+  current_approval_level: number;
+  created_at: string;
+  updated_at: string;
+  requester?: User;
+  department?: Department;
+  documents?: Document[];
+  approval_history?: ApprovalRecord[];
+  check_voucher?: CheckVoucher;
+}
+
+export interface CheckVoucher {
+  id: string;
+  cv_number: string;
+  rfp_id: string;
+  amount: number;
+  prepared_by_id: string;
+  checked_by_id: string | null;
+  approved_by_id: string | null;
+  status: CVStatus;
+  issue_date: string;
+  created_at: string;
+  updated_at: string;
+  rfp?: RequisitionForPayment;
+  prepared_by?: User;
+  checked_by?: User;
+  approved_by?: User;
+}
+
+export interface Check {
+  id: string;
+  check_number: string;
+  check_voucher_id: string;
+  payee: string;
+  amount: number;
+  issue_date: string;
+  bank_account_id: string;
+  status: CheckStatus;
+  cleared_date: string | null;
+  disbursed_by_id: string | null;
+  received_by: string | null;
+  received_date: string | null;
+  created_at: string;
+  updated_at: string;
+  check_voucher?: CheckVoucher;
+  bank_account?: BankAccount;
+  disbursed_by?: User;
+}
+
+export interface OtherRequest {
+  id: string;
+  request_number: string;
+  request_type: RequestType;
+  request_date: string;
+  requester_id: string;
+  department_id: string;
+  description: string;
+  details: string;
+  status: RequestStatus;
+  current_approval_level: number;
+  created_at: string;
+  updated_at: string;
+  requester?: User;
+  department?: Department;
+  approval_history?: ApprovalRecord[];
+}
+
+export interface ApprovalRecord {
+  id: string;
+  approver_id: string;
+  action: ApprovalAction;
+  comments: string;
+  level: number;
+  entity_type: EntityType;
+  entity_id: string;
+  timestamp: string;
+  approver?: User;
+}
