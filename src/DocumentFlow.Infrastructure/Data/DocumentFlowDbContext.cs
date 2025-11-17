@@ -22,6 +22,10 @@ public class DocumentFlowDbContext : DbContext
     public DbSet<OtherRequest> OtherRequests { get; set; }
     public DbSet<ApprovalRecord> ApprovalRecords { get; set; }
     public DbSet<Document> Documents { get; set; }
+    public DbSet<AdjustmentRequest> AdjustmentRequests { get; set; }
+    public DbSet<MaterialIssuanceSlip> MaterialIssuanceSlips { get; set; }
+    public DbSet<MaterialItem> MaterialItems { get; set; }
+    public DbSet<PersonnelRequest> PersonnelRequests { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

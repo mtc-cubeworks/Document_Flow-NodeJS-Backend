@@ -75,6 +75,9 @@ builder.Services.AddScoped<IDocumentService, DocumentService>();
 builder.Services.AddScoped<IDepartmentService, DepartmentService>();
 builder.Services.AddScoped<IBankAccountService, BankAccountService>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IAdjustmentService, AdjustmentService>();
+builder.Services.AddScoped<IMaterialIssuanceService, MaterialIssuanceService>();
+builder.Services.AddScoped<IPersonnelRequestService, PersonnelRequestService>();
 
 // Configure CORS
 builder.Services.AddCors(options =>

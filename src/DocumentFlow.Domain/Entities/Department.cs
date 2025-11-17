@@ -18,4 +18,5 @@ public class Department : BaseEntity
     public ICollection<RequisitionSlip> RequisitionSlips { get; set; } = new List<RequisitionSlip>();
     public ICollection<RequisitionForPayment> RequisitionsForPayment { get; set; } = new List<RequisitionForPayment>();
     public ICollection<OtherRequest> OtherRequests { get; set; } = new List<OtherRequest>();
+    public ICollection<PersonnelRequest> PersonnelRequests { get; set; } = new List<PersonnelRequest>();
 }

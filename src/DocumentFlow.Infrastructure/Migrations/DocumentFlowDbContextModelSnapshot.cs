@@ -22,6 +22,93 @@ namespace DocumentFlow.Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("DocumentFlow.Domain.Entities.AdjustmentRequest", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<decimal>("AmountAdjusted")
+                        .HasColumnType("decimal(15,2)")
+                        .HasColumnName("amount_adjusted");
+
+                    b.Property<Guid?>("ApprovedById")
+                        .HasColumnType("uuid")
+                        .HasColumnName("approved_by_id");
+
+                    b.Property<DateTime?>("ApprovedDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("approved_date");
+
+                    b.Property<Guid>("BusinessManagerId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("business_manager_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTime>("DateRequested")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("date_requested");
+
+                    b.Property<string>("DetailsOfAdjustment")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("details_of_adjustment");
+
+                    b.Property<string>("PurposeOfAdjustment")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("purpose_of_adjustment");
+
+                    b.Property<string>("RejectionReason")
+                        .HasColumnType("text")
+                        .HasColumnName("rejection_reason");
+
+                    b.Property<Guid>("RequestedById")
+                        .HasColumnType("uuid")
+                        .HasColumnName("requested_by_id");
+
+                    b.Property<string>("RfaNumber")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("rfa_number");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("status");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ApprovedById");
+
+                    b.HasIndex("BusinessManagerId");
+
+                    b.HasIndex("DateRequested")
+                        .HasDatabaseName("idx_adjustment_request_date");
+
+                    b.HasIndex("RequestedById");
+
+                    b.HasIndex("RfaNumber")
+                        .IsUnique()
+                        .HasDatabaseName("idx_adjustment_request_rfa_number");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("idx_adjustment_request_status");
+
+                    b.ToTable("adjustment_requests", (string)null);
+                });
+
             modelBuilder.Entity("DocumentFlow.Domain.Entities.ApprovalRecord", b =>
                 {
                     b.Property<Guid>("Id")
@@ -501,6 +588,156 @@ namespace DocumentFlow.Infrastructure.Migrations
                     b.ToTable("documents", (string)null);
                 });
 
+            modelBuilder.Entity("DocumentFlow.Domain.Entities.MaterialIssuanceSlip", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid?>("ApprovedById")
+                        .HasColumnType("uuid")
+                        .HasColumnName("approved_by_id");
+
+                    b.Property<DateTime?>("ApprovedDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("approved_date");
+
+                    b.Property<string>("ChargedTo")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("charged_to");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("date");
+
+                    b.Property<Guid>("DepartmentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("department_id");
+
+                    b.Property<Guid>("IssuedById")
+                        .HasColumnType("uuid")
+                        .HasColumnName("issued_by_id");
+
+                    b.Property<DateTime?>("IssuedDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("issued_date");
+
+                    b.Property<string>("MisNumber")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("mis_number");
+
+                    b.Property<string>("ProjectNumber")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("project_number");
+
+                    b.Property<Guid?>("ReceivedById")
+                        .HasColumnType("uuid")
+                        .HasColumnName("received_by_id");
+
+                    b.Property<string>("Remarks")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("remarks");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ApprovedById")
+                        .HasDatabaseName("ix_material_issuance_slips_approved_by_id");
+
+                    b.HasIndex("DepartmentId")
+                        .HasDatabaseName("ix_material_issuance_slips_department_id");
+
+                    b.HasIndex("IssuedById")
+                        .HasDatabaseName("ix_material_issuance_slips_issued_by_id");
+
+                    b.HasIndex("MisNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_material_issuance_slips_mis_number");
+
+                    b.HasIndex("ProjectNumber")
+                        .HasDatabaseName("ix_material_issuance_slips_project_number");
+
+                    b.HasIndex("ReceivedById");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_material_issuance_slips_status");
+
+                    b.ToTable("material_issuance_slips", (string)null);
+                });
+
+            modelBuilder.Entity("DocumentFlow.Domain.Entities.MaterialItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<decimal>("IssuedQuantity")
+                        .HasPrecision(15, 2)
+                        .HasColumnType("numeric(15,2)")
+                        .HasColumnName("issued_quantity");
+
+                    b.Property<Guid>("MaterialIssuanceSlipId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("material_issuance_slip_id");
+
+                    b.Property<string>("Remarks")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("remarks");
+
+                    b.Property<decimal>("RequiredQuantity")
+                        .HasPrecision(15, 2)
+                        .HasColumnType("numeric(15,2)")
+                        .HasColumnName("required_quantity");
+
+                    b.Property<string>("UOM")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("uom");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MaterialIssuanceSlipId")
+                        .HasDatabaseName("ix_material_items_material_issuance_slip_id");
+
+                    b.ToTable("material_items", (string)null);
+                });
+
             modelBuilder.Entity("DocumentFlow.Domain.Entities.OtherRequest", b =>
                 {
                     b.Property<Guid>("Id")
@@ -944,6 +1181,32 @@ namespace DocumentFlow.Infrastructure.Migrations
                     b.ToTable("users", (string)null);
                 });
 
+            modelBuilder.Entity("DocumentFlow.Domain.Entities.AdjustmentRequest", b =>
+                {
+                    b.HasOne("DocumentFlow.Domain.Entities.User", "ApprovedBy")
+                        .WithMany()
+                        .HasForeignKey("ApprovedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentFlow.Domain.Entities.User", "BusinessManager")
+                        .WithMany()
+                        .HasForeignKey("BusinessManagerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DocumentFlow.Domain.Entities.User", "RequestedBy")
+                        .WithMany()
+                        .HasForeignKey("RequestedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ApprovedBy");
+
+                    b.Navigation("BusinessManager");
+
+                    b.Navigation("RequestedBy");
+                });
+
             modelBuilder.Entity("DocumentFlow.Domain.Entities.ApprovalRecord", b =>
                 {
                     b.HasOne("DocumentFlow.Domain.Entities.User", "Approver")
@@ -1072,6 +1335,50 @@ namespace DocumentFlow.Infrastructure.Migrations
                     b.Navigation("UploadedBy");
                 });
 
+            modelBuilder.Entity("DocumentFlow.Domain.Entities.MaterialIssuanceSlip", b =>
+                {
+                    b.HasOne("DocumentFlow.Domain.Entities.User", "ApprovedBy")
+                        .WithMany()
+                        .HasForeignKey("ApprovedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DocumentFlow.Domain.Entities.Department", "Department")
+                        .WithMany()
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DocumentFlow.Domain.Entities.User", "IssuedBy")
+                        .WithMany()
+                        .HasForeignKey("IssuedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DocumentFlow.Domain.Entities.User", "ReceivedBy")
+                        .WithMany()
+                        .HasForeignKey("ReceivedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("ApprovedBy");
+
+                    b.Navigation("Department");
+
+                    b.Navigation("IssuedBy");
+
+                    b.Navigation("ReceivedBy");
+                });
+
+            modelBuilder.Entity("DocumentFlow.Domain.Entities.MaterialItem", b =>
+                {
+                    b.HasOne("DocumentFlow.Domain.Entities.MaterialIssuanceSlip", "MaterialIssuanceSlip")
+                        .WithMany("Items")
+                        .HasForeignKey("MaterialIssuanceSlipId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("MaterialIssuanceSlip");
+                });
+
             modelBuilder.Entity("DocumentFlow.Domain.Entities.OtherRequest", b =>
                 {
                     b.HasOne("DocumentFlow.Domain.Entities.Department", "Department")
@@ -1183,6 +1490,11 @@ namespace DocumentFlow.Infrastructure.Migrations
                     b.Navigation("RequisitionsForPayment");
 
                     b.Navigation("Users");
+                });
+
+            modelBuilder.Entity("DocumentFlow.Domain.Entities.MaterialIssuanceSlip", b =>
+                {
+                    b.Navigation("Items");
                 });
 
             modelBuilder.Entity("DocumentFlow.Domain.Entities.OtherRequest", b =>

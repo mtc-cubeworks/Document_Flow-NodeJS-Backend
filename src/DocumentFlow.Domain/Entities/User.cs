@@ -22,4 +22,5 @@ public class User : BaseEntity
     public ICollection<RequisitionForPayment> RequisitionsForPayment { get; set; } = new List<RequisitionForPayment>();
     public ICollection<ApprovalRecord> ApprovalRecords { get; set; } = new List<ApprovalRecord>();
     public ICollection<OtherRequest> OtherRequests { get; set; } = new List<OtherRequest>();
+    public ICollection<PersonnelRequest> PersonnelRequests { get; set; } = new List<PersonnelRequest>();
 }

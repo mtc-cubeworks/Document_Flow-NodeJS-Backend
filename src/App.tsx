@@ -9,6 +9,15 @@ import RequisitionDetails from './components/requisitions/RequisitionDetails';
 import PaymentList from './components/payments/PaymentList';
 import CreatePayment from './components/payments/CreatePayment';
 import PaymentDetails from './components/payments/PaymentDetails';
+import AdjustmentList from './components/adjustments/AdjustmentList';
+import CreateAdjustment from './components/adjustments/CreateAdjustment';
+import AdjustmentDetails from './components/adjustments/AdjustmentDetails';
+import MaterialIssuanceList from './components/materials/MaterialIssuanceList';
+import CreateMaterialIssuance from './components/materials/CreateMaterialIssuance';
+import MaterialIssuanceDetails from './components/materials/MaterialIssuanceDetails';
+import PersonnelRequestList from './components/personnel/PersonnelRequestList';
+import CreatePersonnelRequest from './components/personnel/CreatePersonnelRequest';
+import PersonnelRequestDetails from './components/personnel/PersonnelRequestDetails';
 import VoucherList from './components/vouchers/VoucherList';
 import CheckList from './components/checks/CheckList';
 import UserManagement from './components/admin/UserManagement';
@@ -104,6 +113,105 @@ function AppContent() {
       }
       return (
         <PaymentList
+          onCreateNew={() => setSubView('create')}
+          onViewDetails={(id) => {
+            setSelectedId(id);
+            setSubView('details');
+          }}
+        />
+      );
+    }
+
+    if (currentView === 'adjustments') {
+      if (subView === 'create') {
+        return (
+          <CreateAdjustment
+            onBack={() => setSubView(null)}
+            onSuccess={() => {
+              setSubView(null);
+            }}
+          />
+        );
+      }
+      if (subView === 'details' && selectedId) {
+        return (
+          <AdjustmentDetails
+            adjustmentId={selectedId}
+            onBack={() => {
+              setSubView(null);
+              setSelectedId(null);
+            }}
+          />
+        );
+      }
+      return (
+        <AdjustmentList
+          onCreateNew={() => setSubView('create')}
+          onViewDetails={(id) => {
+            setSelectedId(id);
+            setSubView('details');
+          }}
+        />
+      );
+    }
+
+    if (currentView === 'materials') {
+      if (subView === 'create') {
+        return (
+          <CreateMaterialIssuance
+            onBack={() => setSubView(null)}
+            onSuccess={() => {
+              setSubView(null);
+            }}
+          />
+        );
+      }
+      if (subView === 'details' && selectedId) {
+        return (
+          <MaterialIssuanceDetails
+            slipId={selectedId}
+            onBack={() => {
+              setSubView(null);
+              setSelectedId(null);
+            }}
+          />
+        );
+      }
+      return (
+        <MaterialIssuanceList
+          onCreateNew={() => setSubView('create')}
+          onViewDetails={(id) => {
+            setSelectedId(id);
+            setSubView('details');
+          }}
+        />
+      );
+    }
+
+    if (currentView === 'personnel') {
+      if (subView === 'create') {
+        return (
+          <CreatePersonnelRequest
+            onBack={() => setSubView(null)}
+            onSuccess={() => {
+              setSubView(null);
+            }}
+          />
+        );
+      }
+      if (subView === 'details' && selectedId) {
+        return (
+          <PersonnelRequestDetails
+            requestId={selectedId}
+            onBack={() => {
+              setSubView(null);
+              setSelectedId(null);
+            }}
+          />
+        );
+      }
+      return (
+        <PersonnelRequestList
           onCreateNew={() => setSubView('create')}
           onViewDetails={(id) => {
             setSelectedId(id);

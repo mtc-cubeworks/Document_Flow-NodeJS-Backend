@@ -22,6 +22,39 @@ export type CVStatus = 'GENERATED' | 'VERIFIED' | 'APPROVED' | 'CANCELLED';
 
 export type CheckStatus = 'ISSUED' | 'DISBURSED' | 'CLEARED' | 'CANCELLED' | 'VOIDED';
 
+export type AdjustmentStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
+
+export type MaterialIssuanceStatus = 'PENDING' | 'APPROVED' | 'REJECTED' | 'ISSUED';
+
+export type PersonnelRequestStatus = 
+  | 'DRAFT'
+  | 'SUBMITTED'
+  | 'HR_REVIEW'
+  | 'PENDING_APPROVAL'
+  | 'APPROVED'
+  | 'REJECTED'
+  | 'RECRUITING'
+  | 'FILLED'
+  | 'CANCELLED';
+
+export type EmploymentType = 
+  | 'REGULAR'
+  | 'CONTRACTUAL'
+  | 'PART_TIME'
+  | 'PROJECT_BASED'
+  | 'TEMPORARY'
+  | 'PROBATIONARY';
+
+export type SalaryRange = 
+  | 'ENTRY_LEVEL'
+  | 'JUNIOR'
+  | 'MID_LEVEL'
+  | 'SENIOR'
+  | 'MANAGERIAL'
+  | 'EXECUTIVE';
+
+export type UrgencyLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'IMMEDIATE';
+
 export type ApprovalAction = 'SUBMITTED' | 'APPROVED' | 'REJECTED' | 'RETURNED' | 'CANCELLED';
 
 export type UserRole =
@@ -272,6 +305,114 @@ export interface OtherRequest {
   requester?: User;
   department?: Department;
   approval_history?: ApprovalRecord[];
+}
+
+export interface AdjustmentRequest {
+  id: string;
+  rfa_number: string;
+  request_date: string;
+  requested_by_id: string;
+  department_id: string;
+  purpose: string;
+  details: string;
+  amount_adjusted: number;
+  business_manager_id: string | null;
+  status: AdjustmentStatus;
+  approved_by_id: string | null;
+  approved_date: string | null;
+  created_at: string;
+  updated_at: string;
+  requested_by?: User;
+  business_manager?: User;
+  approved_by?: User;
+  department?: Department;
+}
+
+export interface MaterialItem {
+  id: string;
+  material_issuance_slip_id: string;
+  description: string;
+  uom: string;
+  required_quantity: number;
+  issued_quantity: number;
+  remarks: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface MaterialIssuanceSlip {
+  id: string;
+  mis_number: string;
+  charged_to: string;
+  project_number: string;
+  date: string;
+  issued_by_id: string;
+  approved_by_id: string | null;
+  received_by_id: string | null;
+  department_id: string;
+  status: MaterialIssuanceStatus;
+  approved_date: string | null;
+  issued_date: string | null;
+  remarks: string | null;
+  created_at: string;
+  updated_at: string;
+  issued_by?: User;
+  approved_by?: User;
+  received_by?: User;
+  department?: Department;
+  items?: MaterialItem[];
+}
+
+export interface PersonnelRequest {
+  id: string;
+  request_number: string;
+  request_date: string;
+  requested_by_id: string;
+  department_id: string;
+  
+  // Position Details
+  position_title: string;
+  number_of_positions: number;
+  employment_type: EmploymentType;
+  salary_range: SalaryRange | null;
+  
+  // Job Requirements
+  educational_requirement: string;
+  experience_required: string;
+  skills_required: string[];
+  
+  // Job Description
+  job_purpose: string;
+  key_responsibilities: string[];
+  reporting_to: string | null;
+  
+  // Justification
+  reason_for_request: string;
+  urgency: UrgencyLevel;
+  expected_start_date: string | null;
+  
+  // Budget
+  budget_approved: boolean;
+  budget_code: string | null;
+  annual_cost: number | null;
+  
+  // Approvals
+  reviewed_by_id: string | null;
+  reviewed_date: string | null;
+  approved_by_id: string | null;
+  approved_date: string | null;
+  rejection_reason: string | null;
+  
+  status: PersonnelRequestStatus;
+  current_approval_level: number;
+  created_at: string;
+  updated_at: string;
+  
+  // Navigation
+  requested_by?: User;
+  department?: Department;
+  reviewed_by?: User;
+  approved_by?: User;
 }
 
 export interface ApprovalRecord {
