@@ -18,6 +18,12 @@ import MaterialIssuanceDetails from './components/materials/MaterialIssuanceDeta
 import PersonnelRequestList from './components/personnel/PersonnelRequestList';
 import CreatePersonnelRequest from './components/personnel/CreatePersonnelRequest';
 import PersonnelRequestDetails from './components/personnel/PersonnelRequestDetails';
+import PlaneTicketRequestList from './components/plane-tickets/PlaneTicketRequestList';
+import CreatePlaneTicketRequest from './components/plane-tickets/CreatePlaneTicketRequest';
+import PlaneTicketRequestDetails from './components/plane-tickets/PlaneTicketRequestDetails';
+import CashAdvanceList from './components/cash-advances/CashAdvanceList';
+import CreateCashAdvance from './components/cash-advances/CreateCashAdvance';
+import CashAdvanceDetails from './components/cash-advances/CashAdvanceDetails';
 import VoucherList from './components/vouchers/VoucherList';
 import CheckList from './components/checks/CheckList';
 import UserManagement from './components/admin/UserManagement';
@@ -212,6 +218,72 @@ function AppContent() {
       }
       return (
         <PersonnelRequestList
+          onCreateNew={() => setSubView('create')}
+          onViewDetails={(id) => {
+            setSelectedId(id);
+            setSubView('details');
+          }}
+        />
+      );
+    }
+
+    if (currentView === 'plane-tickets') {
+      if (subView === 'create') {
+        return (
+          <CreatePlaneTicketRequest
+            onBack={() => setSubView(null)}
+            onSuccess={() => {
+              setSubView(null);
+            }}
+          />
+        );
+      }
+      if (subView === 'details' && selectedId) {
+        return (
+          <PlaneTicketRequestDetails
+            requestId={selectedId}
+            onBack={() => {
+              setSubView(null);
+              setSelectedId(null);
+            }}
+          />
+        );
+      }
+      return (
+        <PlaneTicketRequestList
+          onCreateNew={() => setSubView('create')}
+          onViewDetails={(id) => {
+            setSelectedId(id);
+            setSubView('details');
+          }}
+        />
+      );
+    }
+
+    if (currentView === 'cash-advances') {
+      if (subView === 'create') {
+        return (
+          <CreateCashAdvance
+            onBack={() => setSubView(null)}
+            onSuccess={() => {
+              setSubView(null);
+            }}
+          />
+        );
+      }
+      if (subView === 'details' && selectedId) {
+        return (
+          <CashAdvanceDetails
+            agreementId={selectedId}
+            onBack={() => {
+              setSubView(null);
+              setSelectedId(null);
+            }}
+          />
+        );
+      }
+      return (
+        <CashAdvanceList
           onCreateNew={() => setSubView('create')}
           onViewDetails={(id) => {
             setSelectedId(id);

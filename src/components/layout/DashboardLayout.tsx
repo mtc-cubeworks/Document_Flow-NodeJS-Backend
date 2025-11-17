@@ -13,6 +13,8 @@ import {
   Home,
   RefreshCw,
   Package,
+  Plane,
+  Banknote,
 } from 'lucide-react';
 
 interface DashboardLayoutProps {
@@ -36,6 +38,8 @@ export default function DashboardLayout({
     { name: 'Adjustment Requests', icon: RefreshCw, view: 'adjustments' },
     { name: 'Material Issuance', icon: Package, view: 'materials' },
     { name: 'Personnel Requests', icon: Users, view: 'personnel' },
+    { name: 'Plane Tickets', icon: Plane, view: 'plane-tickets' },
+    { name: 'Cash Advances', icon: Banknote, view: 'cash-advances' },
     { name: 'Check Vouchers', icon: CheckSquare, view: 'vouchers' },
     { name: 'Checks', icon: CreditCard, view: 'checks' },
     { name: 'Other Requests', icon: FileText, view: 'other-requests' },

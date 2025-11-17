@@ -628,31 +628,52 @@ When implementing Mactan Rock-specific features:
 
 ### Next Features (Mactan Rock Roadmap)
 
-**Phase 1 (Completed)**:
+**Phase 1 (Completed - November 14-15, 2025)**:
 - ✅ Adjustment Requests (RFA)
 - ✅ Material Issuance Slips
 - ✅ Personnel Requests
 - ✅ Requisition Slips
 - ✅ Request for Payment
 
-**Phase 2 (In Progress)**:
-- 🔄 Personnel Request (Days 8-10) - 100% complete, testing phase
+**Phase 2 (Completed - November 16, 2025)**:
+- ✅ Personnel Request (Days 8-10)
+  - 28 comprehensive fields (employee info, position details, qualifications, job requirements)
+  - 9 workflow states (DRAFT → SUBMITTED → REVIEWED → SHORTLISTED → INTERVIEWED → SELECTED → APPROVED → REJECTED → CANCELLED)
+  - Role-based actions (submit, review, shortlist, interview, select, approve)
+  - Full CRUD operations + workflow management
+  - Frontend: List, Create, Details components with status filtering
 
-**Phase 3 (Next)**:
-- ⏳ Plane Ticket Request (Days 11-12)
-  - Passenger information form
-  - Trip type (one-way/round-trip)
-  - Departure and return booking
-  - Department manager approval
-  - Baggage allowance tracking
+**Phase 3 (Completed - November 17, 2025)**:
+- ✅ Plane Ticket Request (Days 11-12)
+  - **Backend**: 33 fields (passenger info, travel details, booking info, workflow tracking)
+  - **Backend**: 6 workflow states (DRAFT → SUBMITTED → APPROVED → BOOKED | REJECTED | CANCELLED)
+  - **Backend**: PlaneTicketRequestService (12 methods, auto-generates PT-{timestamp} numbers)
+  - **Backend**: PlaneTicketRequestsController (11 endpoints)
+  - **Frontend**: PlaneTicketRequestList (7 status filter tabs, 4 statistics cards, booking status display)
+  - **Frontend**: CreatePlaneTicketRequest (3 sections, conditional round-trip fields, validation)
+  - **Frontend**: PlaneTicketRequestDetails (role-based workflow actions: submit/approve/reject/book/cancel)
+  - **Features**: Trip type selection, departure/return booking, baggage tracking, booking reference management
 
-- ⏳ Cash Advance Agreement (Days 13-14)
-  - Employee cash advance requests
-  - Repayment terms and tracking
-  - Signed agreement management
-  - Payment integration
+- ✅ Cash Advance Agreement (Days 13-14)
+  - **Backend**: 25 fields (employee info, agreement details, disbursement info, repayment tracking)
+  - **Backend**: 8 workflow states (DRAFT → SUBMITTED → APPROVED → DISBURSED → REPAYING → COMPLETED | REJECTED | CANCELLED)
+  - **Backend**: CashAdvanceAgreementService (15 methods, auto-generates CA-{timestamp} numbers, automatic balance calculation)
+  - **Backend**: CashAdvanceAgreementsController (13 endpoints)
+  - **Frontend**: CashAdvanceList (8 status filter tabs, 5 statistics cards, repayment progress bars)
+  - **Frontend**: CreateCashAdvance (employee selection, amount validation, repayment terms)
+  - **Frontend**: CashAdvanceDetails (disbursement tracking, repayment recording with progress visualization)
+  - **Features**: Automatic repayment balance calculation, auto-transitions (DISBURSED → REPAYING → COMPLETED), repayment history tracking
 
-**Phase 4 (Future)**:
+**Phase 3 Implementation Details**:
+- Database: 2 new tables (`plane_ticket_requests`, `cash_advance_agreements`) with 8 indexes total
+- Manual SQL migrations created and successfully applied via psql
+- HttpContextAccessor registered in DI container for current user context access
+- Frontend routing integrated into App.tsx with state-based navigation
+- Navigation menu updated with Plane and Banknote icons
+- Both features following established pattern from Personnel Request implementation
+- Total: 24 new API endpoints, 6 new frontend components, 26 service methods
+
+**Phase 4 (Next)**:
 - ⏳ Dynamic Workflow Manager (Days 15-17)
   - UI for workflow configuration
   - Drag-and-drop workflow designer

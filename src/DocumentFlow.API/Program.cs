@@ -66,6 +66,9 @@ builder.Services.AddAuthorization(options =>
 // Register authorization handlers
 builder.Services.AddSingleton<IAuthorizationHandler, PermissionAuthorizationHandler>();
 
+// Register HttpContextAccessor for accessing current user context
+builder.Services.AddHttpContextAccessor();
+
 // Register application services
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
