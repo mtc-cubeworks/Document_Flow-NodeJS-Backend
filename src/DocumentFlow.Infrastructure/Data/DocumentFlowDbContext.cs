@@ -26,6 +26,8 @@ public class DocumentFlowDbContext : DbContext
     public DbSet<MaterialIssuanceSlip> MaterialIssuanceSlips { get; set; }
     public DbSet<MaterialItem> MaterialItems { get; set; }
     public DbSet<PersonnelRequest> PersonnelRequests { get; set; }
+    public DbSet<PlaneTicketRequest> PlaneTicketRequests { get; set; }
+    public DbSet<CashAdvanceAgreement> CashAdvanceAgreements { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

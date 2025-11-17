@@ -9,12 +9,20 @@ Document Flow is a full-stack application with:
 
 The system manages requisition slips, payment requests, check vouchers, and checks with multi-level approval workflows.
 
-**CRITICAL**: This system is modeled using the Unified Enterprise Modeling Framework (UEMF) DSL. The authoritative system model is defined in `document-flow-model-v2.ueml` located in the UEML project directory. When implementing or extending features, always:
-1. Reference the UEML model for process flows, business rules, and entity relationships
+**CRITICAL**: This system is modeled using the Unified Enterprise Modeling Framework (UEMF) DSL. There are TWO authoritative system models:
+
+1. **Document Flow Model v2** (`document-flow-model-v2.ueml`) - Original comprehensive model
+2. **Mactan Rock Industries Model v1.0.3** (`MactanRockIndustries_v1.0.3.ueml`) - Focused operational model
+
+When implementing or extending features, always:
+1. Reference the appropriate UEMF model for process flows, business rules, and entity relationships
 2. Ensure code implementation aligns with the defined workflows and state transitions
 3. Maintain consistency between the model and implementation
+4. For Mactan Rock-specific features, prioritize the MactanRockIndustries model
 
-**Model Version**: v2 (November 14, 2025) - Based on actual forms and expanded requirements
+**Model Versions**:
+- Document Flow v2 (November 14, 2025) - Based on actual forms and expanded requirements
+- Mactan Rock Industries v1.0.3 (November 15, 2025) - Operational workflows and forms
 
 ## Architecture & Key Patterns
 
@@ -443,6 +451,218 @@ When modifying the system, verify:
 - ✓ All UEML business rules are enforced in code or database constraints
 - ✓ All UEML notifications have trigger logic implemented
 
-### UEMF Model Location
-The canonical model is at: `/Users/marlonceniza/Documents/VS Code Projects/UEML/document-flow-model.ueml`
-Always reference this file when implementing or extending system functionality.
+### UEMF Model Locations
+There are two canonical models:
+
+1. **Document Flow Model**: `/Users/marlonceniza/Documents/VS Code Projects/UEML/document-flow-model-v2.ueml`
+   - Comprehensive system model with all entities, processes, and workflows
+   - Use for core payment flow, requisitions, check vouchers, and approval hierarchies
+
+2. **Mactan Rock Industries Model**: `/Users/marlonceniza/Documents/Mactan Rock/MactanRockIndustries_v1.0.3.ueml`
+   - Focused operational model for Mactan Rock-specific processes
+   - Use for adjustment requests, material issuance, plane tickets, cash advances, personnel requests
+   - Includes dynamic workflow management capabilities
+
+Always reference the appropriate model when implementing or extending system functionality.
+
+## Mactan Rock Industries Model Reference (v1.0.3)
+
+### Model Overview
+The Mactan Rock Industries model (v1.0.3, updated November 15, 2025) defines operational workflows and forms specific to Mactan Rock Industries operations. This model complements the Document Flow model with focused processes.
+
+### Key Entities
+
+**Workflow Management**:
+- **WorkflowManager**: Dynamic workflow configuration with assigned forms
+  - Fields: workflow_name, description, status (ACTIVE/INACTIVE), assigned_forms
+  - Indexes: idx_workflow_manager_name
+  - Relationships: workflows (list<Workflow>)
+
+**Operational Forms**:
+
+1. **AdjustmentRequest** (RFA - Request for Adjustment):
+   - Fields: requested_by, date_requested, purpose_of_adjustment, details_of_adjustment, amount_adjusted, approved_by, business_manager, rfa_number (unique)
+   - Status: PENDING, APPROVED, REJECTED
+   - Validation: amount_adjusted must be positive
+   - Indexes: idx_adjustment_request_rfa_number
+   - **Implementation Status**: ✅ Implemented in Document Flow system
+
+2. **MaterialIssuanceSlip**:
+   - Fields: charged_to, project_number, date, items (list<MaterialItem>)
+   - Relationships: issued_by, approved_by, received_by
+   - Indexes: idx_material_issuance_date
+   - **Implementation Status**: ✅ Implemented in Document Flow system
+
+3. **MaterialItem**:
+   - Fields: description, uom (unit of measure), required_quantity, issued_quantity, remarks
+   - Relationship: material_issuance (MaterialIssuanceSlip)
+
+4. **PlaneTicketRequest**:
+   - Fields: first_name, middle_name, family_name, contact_number, charge_to, trip_type, departure, return, baggage, purpose_of_travel, prepared_by, approved_by
+   - Validation: contact_number must be valid phone number
+   - Indexes: idx_plane_ticket_request
+   - **Implementation Status**: ⏳ Pending implementation
+
+5. **CashAdvanceAgreement**:
+   - Fields: employee_name, cash_advance_amount, repayment_amount, signed_date
+   - Validation: cash_advance_amount and repayment_amount must be positive
+   - Indexes: idx_cash_advance_agreement
+   - **Implementation Status**: ⏳ Pending implementation
+
+6. **PersonnelRequest**:
+   - Fields: position, number_of_personnel, type_of_employment, qualifications (list), duties_and_responsibilities (list), requested_by, approved_by
+   - Indexes: idx_personnel_request_position
+   - **Implementation Status**: ✅ Implemented in Document Flow system (enhanced with 28 fields)
+
+7. **RequisitionSlip**:
+   - Fields: date_requested, date_needed, items (list<RequisitionItem>)
+   - Relationships: requisitioned_by, approved_by
+   - Indexes: idx_requisition_slip_date
+   - **Implementation Status**: ✅ Implemented in Document Flow system
+
+8. **RequisitionItem**:
+   - Fields: quantity, unit, particulars, purpose
+   - Relationship: requisition_slip (RequisitionSlip)
+
+9. **RequestForPayment**:
+   - Fields: date_requested, date_needed, payee, particulars, amount
+   - Validation: amount must be positive
+   - Relationships: requisitioned_by, approved_by
+   - Indexes: idx_request_for_payment
+   - **Implementation Status**: ✅ Implemented in Document Flow system (as RequisitionForPayment)
+
+### Enums
+
+**AdjustmentStatus**:
+- PENDING: "Pending"
+- APPROVED: "Approved"
+- REJECTED: "Rejected"
+
+**WorkflowStatus**:
+- ACTIVE: "Active"
+- INACTIVE: "Inactive"
+
+### Processes
+
+**WorkflowEditingProcess**:
+Process for editing existing workflows dynamically.
+
+```
+SelectWorkflow → EditWorkflowDetails → SaveChanges → NotifyCompletion
+```
+
+Steps:
+1. **SelectWorkflow**: Admin selects a workflow from the list
+2. **EditWorkflowDetails**: Admin modifies workflow steps and assignments
+3. **SaveChanges**: System persists updated workflow
+4. **NotifyCompletion**: System sends notification of updates
+
+**Implementation Note**: Dynamic workflow editing is not yet implemented in Document Flow system.
+
+### Workflows
+
+**DynamicWorkflowManagement**:
+- Description: Workflow for managing and editing dynamic workflows
+- Roles: [Admin]
+- Flow: start → SelectWorkflow → EditWorkflowDetails → SaveChanges → NotifyCompletion → end
+- **Implementation Status**: ⏳ Pending implementation
+
+**AdjustmentRequestWorkflow**:
+- Description: Workflow for submitting and approving adjustment requests
+- Roles: [Employee, BusinessManager]
+- Flow: start → FillAdjustmentDetails → ApprovalProcess → NotifyRequester → end
+- **Implementation Status**: ✅ Implemented (simplified approval process)
+
+### Business Rules
+
+**AutoApproveLowAmountAdjustments**:
+- Description: Automatically approve adjustments under a certain amount
+- Condition: `adjustment_request.amount_adjusted < 1000`
+- Action: Set adjustment_request.status to 'APPROVED'
+- Priority: 1
+- **Implementation Status**: ⏳ Not implemented (could be added to AdjustmentService)
+
+### Implementation Mapping (Mactan Rock → Document Flow)
+
+**Implemented Features**:
+1. ✅ **AdjustmentRequest** → `RequestForAdjustment` entity (28 fields, full workflow)
+2. ✅ **MaterialIssuanceSlip** → `MaterialIssuanceSlip` entity (with MaterialItem line items)
+3. ✅ **PersonnelRequest** → `PersonnelRequest` entity (enhanced with 28 fields, 9 statuses)
+4. ✅ **RequisitionSlip** → `RequisitionSlip` entity (with RequestItem line items)
+5. ✅ **RequestForPayment** → `RequisitionForPayment` entity (full payment lifecycle)
+
+**Pending Implementation**:
+1. ⏳ **PlaneTicketRequest** - Travel booking system
+2. ⏳ **CashAdvanceAgreement** - Employee cash advance management
+3. ⏳ **WorkflowManager** - Dynamic workflow configuration UI
+4. ⏳ **WorkflowEditingProcess** - Runtime workflow editing capabilities
+5. ⏳ **AutoApproveLowAmountAdjustments** rule - Automated approval logic
+
+### Mactan Rock Model Usage Guidelines
+
+When implementing Mactan Rock-specific features:
+
+1. **Entity Mapping**: Match entity fields from UEML model exactly
+   - Use snake_case in database, PascalCase in C# entities, camelCase in TypeScript
+   - Preserve validation rules (e.g., positive amounts, required fields)
+   - Maintain indexes as specified in model
+
+2. **Workflow Implementation**: Follow process flow definitions
+   - Implement each step as a service method
+   - Maintain actor/role restrictions
+   - Add state transitions as defined in workflows
+
+3. **Business Rules**: Enforce rules in service layer
+   - Validate conditions before state transitions
+   - Implement priority-based rule execution
+   - Log rule execution for audit trails
+
+4. **Status Enums**: Use exact enum values from model
+   - AdjustmentStatus: PENDING, APPROVED, REJECTED
+   - WorkflowStatus: ACTIVE, INACTIVE
+
+5. **Relationships**: Preserve entity relationships
+   - Use navigation properties in EF Core
+   - Configure cascade rules appropriately
+   - Index foreign key columns for performance
+
+### Next Features (Mactan Rock Roadmap)
+
+**Phase 1 (Completed)**:
+- ✅ Adjustment Requests (RFA)
+- ✅ Material Issuance Slips
+- ✅ Personnel Requests
+- ✅ Requisition Slips
+- ✅ Request for Payment
+
+**Phase 2 (In Progress)**:
+- 🔄 Personnel Request (Days 8-10) - 100% complete, testing phase
+
+**Phase 3 (Next)**:
+- ⏳ Plane Ticket Request (Days 11-12)
+  - Passenger information form
+  - Trip type (one-way/round-trip)
+  - Departure and return booking
+  - Department manager approval
+  - Baggage allowance tracking
+
+- ⏳ Cash Advance Agreement (Days 13-14)
+  - Employee cash advance requests
+  - Repayment terms and tracking
+  - Signed agreement management
+  - Payment integration
+
+**Phase 4 (Future)**:
+- ⏳ Dynamic Workflow Manager (Days 15-17)
+  - UI for workflow configuration
+  - Drag-and-drop workflow designer
+  - Form assignment to workflows
+  - Workflow activation/deactivation
+  - Runtime workflow editing
+
+- ⏳ Advanced Business Rules Engine (Days 18-20)
+  - Rule configuration UI
+  - Priority-based rule execution
+  - Conditional auto-approvals
+  - Budget limit validation
+  - Multi-level approval routing

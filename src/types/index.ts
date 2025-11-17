@@ -55,6 +55,26 @@ export type SalaryRange =
 
 export type UrgencyLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'IMMEDIATE';
 
+export type TripType = 'ONE_WAY' | 'ROUND_TRIP';
+
+export type PlaneTicketStatus = 
+  | 'DRAFT'
+  | 'SUBMITTED'
+  | 'APPROVED'
+  | 'REJECTED'
+  | 'BOOKED'
+  | 'CANCELLED';
+
+export type CashAdvanceStatus = 
+  | 'DRAFT'
+  | 'SUBMITTED'
+  | 'APPROVED'
+  | 'REJECTED'
+  | 'DISBURSED'
+  | 'REPAYING'
+  | 'COMPLETED'
+  | 'CANCELLED';
+
 export type ApprovalAction = 'SUBMITTED' | 'APPROVED' | 'REJECTED' | 'RETURNED' | 'CANCELLED';
 
 export type UserRole =
@@ -412,6 +432,69 @@ export interface PersonnelRequest {
   requested_by?: User;
   department?: Department;
   reviewed_by?: User;
+  approved_by?: User;
+}
+
+export interface PlaneTicketRequest {
+  id: string;
+  first_name: string;
+  middle_name: string | null;
+  family_name: string;
+  contact_number: string;
+  charge_to: string;
+  trip_type: TripType;
+  departure_date: string;
+  departure_location: string;
+  return_date: string | null;
+  return_location: string | null;
+  baggage: string | null;
+  purpose_of_travel: string;
+  request_number: string;
+  status: PlaneTicketStatus;
+  prepared_by_id: string;
+  approved_by_id: string | null;
+  approved_date: string | null;
+  rejection_reason: string | null;
+  booking_reference: string | null;
+  booking_date: string | null;
+  airline: string | null;
+  flight_number: string | null;
+  ticket_cost: number | null;
+  notes: string | null;
+  created_at: string;
+  updated_at: string | null;
+  
+  // Navigation
+  prepared_by?: User;
+  approved_by?: User;
+}
+
+export interface CashAdvanceAgreement {
+  id: string;
+  employee_id: string;
+  employee_name: string;
+  agreement_number: string;
+  cash_advance_amount: number;
+  repayment_amount: number;
+  repayment_terms: string | null;
+  signed_date: string;
+  status: CashAdvanceStatus;
+  approved_by_id: string | null;
+  approved_date: string | null;
+  rejection_reason: string | null;
+  disbursement_date: string | null;
+  disbursement_method: string | null;
+  disbursement_reference: string | null;
+  amount_repaid: number | null;
+  remaining_balance: number | null;
+  completion_date: string | null;
+  purpose: string | null;
+  notes: string | null;
+  created_at: string;
+  updated_at: string | null;
+  
+  // Navigation
+  employee?: User;
   approved_by?: User;
 }
 

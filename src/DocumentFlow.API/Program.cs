@@ -78,6 +78,8 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IAdjustmentService, AdjustmentService>();
 builder.Services.AddScoped<IMaterialIssuanceService, MaterialIssuanceService>();
 builder.Services.AddScoped<IPersonnelRequestService, PersonnelRequestService>();
+builder.Services.AddScoped<IPlaneTicketRequestService, PlaneTicketRequestService>();
+builder.Services.AddScoped<ICashAdvanceAgreementService, CashAdvanceAgreementService>();
 
 // Configure CORS
 builder.Services.AddCors(options =>

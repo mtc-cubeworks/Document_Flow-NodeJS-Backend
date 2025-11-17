@@ -23,4 +23,6 @@ public class User : BaseEntity
     public ICollection<ApprovalRecord> ApprovalRecords { get; set; } = new List<ApprovalRecord>();
     public ICollection<OtherRequest> OtherRequests { get; set; } = new List<OtherRequest>();
     public ICollection<PersonnelRequest> PersonnelRequests { get; set; } = new List<PersonnelRequest>();
+    public ICollection<PlaneTicketRequest> PlaneTicketRequests { get; set; } = new List<PlaneTicketRequest>();
+    public ICollection<CashAdvanceAgreement> CashAdvanceAgreements { get; set; } = new List<CashAdvanceAgreement>();
 }

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DocumentFlow.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ce60c8df71ced516f4285647624ce8d3d4b2dd4c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+55f7a2b583a00bbbcd5ebd97885dca046c8563b6")]
 [assembly: System.Reflection.AssemblyProductAttribute("DocumentFlow.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DocumentFlow.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
